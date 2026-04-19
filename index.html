@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Creed to Commerce · Muslim Partnership Decision Framework</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f2ef;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2a2f;
+      line-height: 1.45;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1350px;
+      margin: 0 auto;
+    }
+
+    /* header & context cards */
+    .badge {
+      display: inline-block;
+      background: #d4af7a;
+      color: #1e2a2f;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e3c2c, #b97f44);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1.5rem 0 1rem;
+      border-left: 5px solid #b97f44;
+      padding-left: 1rem;
+      color: #2c4b3a;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 1rem 0 0.5rem;
+      color: #2c3e2f;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+      padding: 1.6rem 2rem;
+      margin-bottom: 2rem;
+      transition: all 0.2s;
+      border: 1px solid #e9e2d8;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .risk-factor {
+      background: #fefaf5;
+      border-radius: 20px;
+      padding: 1rem 1.4rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #d4af7a;
+    }
+
+    label {
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: #2b4b3a;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 60px;
+      border: 1px solid #ddd6ce;
+      background: white;
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+      margin-bottom: 1rem;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #b97f44;
+      box-shadow: 0 0 0 2px rgba(185, 127, 68, 0.2);
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+    }
+
+    input[type="range"] {
+      padding: 0;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .value-badge {
+      background: #eae3d8;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    button {
+      background: #2c4b3a;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem 1.8rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+      width: 100%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    button:hover {
+      background: #1e3c2c;
+      transform: translateY(-2px);
+    }
+
+    .result-card {
+      background: #1e2a2f;
+      color: #fef3e4;
+      border-radius: 28px;
+      padding: 1.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .strategy-box {
+      background: #fcf6ed;
+      border-radius: 24px;
+      padding: 1.2rem;
+      text-align: center;
+      border-top: 4px solid;
+    }
+
+    .strategy-wait { border-top-color: #7f8c8d; }
+    .strategy-borrow { border-top-color: #e6b422; }
+    .strategy-sell { border-top-color: #bc6f42; }
+
+    .inline-stats {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .stat {
+      background: #f0ede8;
+      padding: 0.6rem 1rem;
+      border-radius: 36px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    hr {
+      margin: 1.5rem 0;
+      border: none;
+      height: 1px;
+      background: #e2dad2;
+    }
+
+    .footnote {
+      font-size: 0.75rem;
+      color: #6b5e4e;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .card { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">CREED TO COMMERCE · PROBATE ANALOGY FOR PARTNERSHIPS</div>
+  <h1>Collaboration Decision Framework</h1>
+  <p style="font-size: 1.1rem; margin-bottom: 1.5rem; color: #3d5a4b;"><strong>From “Gross Potential” to “Net Real Value” — evaluating when to work with Muslim brothers, walk alone, or exit.</strong> Inspired by probate wealth timing & The Reality of Probate guide.</p>
+
+  <!-- Context card: personal background + the Bahamas situation -->
+  <div class="card">
+    <h2>🧭 Context: From Yellow Springs to the Bahamas</h2>
+    <p>You grew up in Yellow Springs, OH, rooted in family business and Antioch College’s ethos. As an African-American Muslim who has lived in majority-Muslim countries since 2003, you’ve navigated both smooth and bumpy roads. Your journey — <strong>Creed to Commerce</strong> — requires strategic clarity when collaborating with other Muslims. Recently, a brother asked for your help on a Bahamas real estate project. Despite good terms, he remained <strong>vague, refused to share estate data, and went silent after you provided a detailed analysis</strong>. His tawakkul leaned toward passivity, not proactive trust. This framework adapts the <strong>probate wealth decision matrix (Wait / Borrow / Sell)</strong> to partnerships: <em>Work Alone, Conditional Engagement, or Walk Away</em>.</p>
+    <div class="inline-stats">
+      <span class="stat">⚖️ Analogy: Gross Share → vague promises</span>
+      <span class="stat">📉 Value erosion → unclear timelines & hidden costs</span>
+      <span class="stat">🎯 Net Payout → actual collaboration value</span>
+    </div>
+  </div>
+
+  <!-- Decision engine: main interactive area -->
+  <div class="grid-2col">
+    <!-- LEFT: Risk factors & inputs -->
+    <div class="card">
+      <h2>📊 1. Assess Collaboration “Gross Value”</h2>
+      <label>Gross Potential Value (estimate: financial, network, barakah)<br>
+        <input type="number" id="grossValue" value="75" step="5" style="width: 100%;"> <span style="font-size:0.8rem;">(scale 0–100, higher = bigger upside)</span>
+      </label>
+
+      <h2>⚠️ 2. The “Six Anchors of Partnership Friction”</h2>
+      <p style="font-size:0.85rem; margin-bottom: 1rem;">Analogous to probate delays: clarity, responsiveness, transparency, work ethic alignment, past track record, hidden agenda risk.</p>
+
+      <div class="risk-factor">
+        <div class="slider-label"><span>🔍 Clarity of Proposal / Details</span><span id="clarityVal" class="value-badge">2</span></div>
+        <input type="range" id="clarity" min="1" max="5" value="2" step="1">
+        <div style="font-size:0.75rem;">1=vague / no data &nbsp;&nbsp; 5=full disclosure & numbers</div>
+      </div>
+
+      <div class="risk-factor">
+        <div class="slider-label"><span>📞 Responsiveness & Follow-through</span><span id="respVal" class="value-badge">2</span></div>
+        <input type="range" id="responsiveness" min="1" max="5" value="2" step="1">
+        <div style="font-size:0.75rem;">1=crickets/ghosting &nbsp;&nbsp; 5=proactive updates</div>
+      </div>
+
+      <div class="risk-factor">
+        <div class="slider-label"><span>🤲 Alignment on Tawakkul (active reliance)</span><span id="tawakkulVal" class="value-badge">2</span></div>
+        <input type="range" id="tawakkul" min="1" max="5" value="2" step="1">
+        <div style="font-size:0.75rem;">1=passive “wait & see” &nbsp;&nbsp; 5=strategic effort + trust in Allah</div>
+      </div>
+
+      <div class="risk-factor">
+        <div class="slider-label"><span>📂 Transparency & Data Sharing</span><span id="transparencyVal" class="value-badge">2</span></div>
+        <input type="range" id="transparency" min="1" max="5" value="2" step="1">
+      </div>
+
+      <div class="risk-factor">
+        <div class="slider-label"><span>📜 Past Reliability / Track Record</span><span id="trackVal" class="value-badge">3</span></div>
+        <input type="range" id="trackRecord" min="1" max="5" value="3" step="1">
+      </div>
+
+      <h2>⏳ 3. Probabilistic Scenario Weights</h2>
+      <p style="font-size:0.85rem;">Assign likelihoods (must sum 100%) to three collaboration outcomes:</p>
+      <label>Optimistic (smooth, full value)<br><input type="number" id="optProb" value="20" step="5" min="0" max="100"> %</label>
+      <label>Realistic (moderate friction, delays)<br><input type="number" id="realProb" value="50" step="5" min="0" max="100"> %</label>
+      <label>Pessimistic (breakdown, time waste, zero net)<br><input type="number" id="pesProb" value="30" step="5" min="0" max="100"> %</label>
+      <div id="probWarning" style="color:#bc6f42; font-size:0.75rem; margin-top: 0.2rem;"></div>
+    </div>
+
+    <!-- RIGHT: Strategy comparison & outputs -->
+    <div class="card">
+      <h2>⚙️ 4. Cost of Time & “Holding Costs”</h2>
+      <label>⏱️ Expected delay months (probate analog: waiting for partner clarity)<br><input type="number" id="delayMonths" value="12" step="3" min="0" max="48"></label>
+      <label>📉 Monthly Opportunity Cost (trapped capital / energy / alternative projects)<br><input type="number" id="oppCost" value="2.5" step="0.5" min="0" max="10"> % per month</label>
+      <label>🧾 Direct Holding Costs (emotional toll, admin, follow-up, legal reserves)<br><input type="number" id="holdingCost" value="5" step="1" min="0" max="50"> (scale 0–100 units)</label>
+
+      <hr>
+      <h2>📐 Decision Logic (Adapted from “Wait / Borrow / Sell”)</h2>
+      <div style="background:#f8f5f0; border-radius: 24px; padding: 1rem; margin: 1rem 0;">
+        <p style="font-weight:500;">🔁 Comparative Audit:</p>
+        <ul style="margin-left: 1.2rem; font-size:0.9rem;">
+          <li><strong>Work Alone (WAIT)</strong> → retain full autonomy, slow but certain progress, no partner friction.</li>
+          <li><strong>Conditional Engagement (BORROW)</strong> → limited collaboration with contracts, milestones, defined exit. Access upside while protecting downside.</li>
+          <li><strong>Walk Away / Decline (SELL)</strong> → cut uncertainty, redirect energy to solo ventures or better aligned partners.</li>
+        </ul>
+      </div>
+      <button id="runAnalysisBtn">▶ RUN PARTNERSHIP DECISION ANALYSIS</button>
+    </div>
+  </div>
+
+  <!-- RESULTS section -->
+  <div class="result-card" id="resultArea">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <h2 style="color:#f3e0c2; margin:0; border-left-color: #e6b422;">📋 Recommended Path</h2>
+      <span id="recBadge" style="background:#d4af7a; padding:0.3rem 1rem; border-radius:60px; color:#1e2a2f; font-weight:bold;">—</span>
+    </div>
+    <div id="detailedAnalysis" style="margin-top: 1.5rem; line-height: 1.5;">
+      <p>Adjust sliders and probabilities, then click "RUN ANALYSIS". The framework computes <strong>Probability-Weighted Expected Value</strong> of collaboration vs baseline working alone, factoring hidden costs and partner friction.</p>
+    </div>
+    <div id="strategyCard" style="margin-top: 1.8rem;"></div>
+  </div>
+
+  <!-- Scenario comparison table (dynamic) -->
+  <div class="card">
+    <h2>📈 Scenario Analysis Table (Weighted Value Calculation)</h2>
+    <div style="overflow-x: auto;">
+      <table style="width:100%; border-collapse: collapse; font-size:0.85rem;">
+        <thead>
+          <tr style="background:#e9e2d8;">
+            <th style="padding:10px; text-align:left;">Scenario</th>
+            <th style="padding:10px;">Probability</th>
+            <th style="padding:10px;">Net Value Retention (%)</th>
+            <th style="padding:10px;">Holding+Opp Cost</th>
+            <th style="padding:10px;">True Wait Value</th>
+            <th style="padding:10px;">Weighted Value</th>
+          </tr>
+        </thead>
+        <tbody id="scenarioTableBody">
+          <tr><td colspan="6" style="padding:12px; text-align:center;">Run analysis to populate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="expectedValueNote" style="margin-top: 1rem; font-style:italic; background:#fef1e2; padding:0.8rem; border-radius:20px;"></div>
+  </div>
+
+  <!-- decision logic summary -->
+  <div class="footnote">
+    ⚡ Framework based on “The Reality of Probate” — adapted for Muslim collaboration ethics. Not legal/religious fatwa. Emphasizes probability-weighted decision making, avoiding passive tawakkul. <br>📍 Example: The Bahamas brother → low clarity (1-2), responsiveness (1), transparency (1) → strong SELL/Walk Away signal.
+  </div>
+</div>
+
+<script>
+  // DOM elements
+  const grossInput = document.getElementById('grossValue');
+  const claritySlider = document.getElementById('clarity');
+  const clarityVal = document.getElementById('clarityVal');
+  const respSlider = document.getElementById('responsiveness');
+  const respVal = document.getElementById('respVal');
+  const tawakkulSlider = document.getElementById('tawakkul');
+  const tawakkulVal = document.getElementById('tawakkulVal');
+  const transparencySlider = document.getElementById('transparency');
+  const transparencyVal = document.getElementById('transparencyVal');
+  const trackSlider = document.getElementById('trackRecord');
+  const trackVal = document.getElementById('trackVal');
+  const optProbInput = document.getElementById('optProb');
+  const realProbInput = document.getElementById('realProb');
+  const pesProbInput = document.getElementById('pesProb');
+  const delayMonthsInput = document.getElementById('delayMonths');
+  const oppCostInput = document.getElementById('oppCost');
+  const holdingCostInput = document.getElementById('holdingCost');
+  const runBtn = document.getElementById('runAnalysisBtn');
+  const recBadgeSpan = document.getElementById('recBadge');
+  const detailedAnalysisDiv = document.getElementById('detailedAnalysis');
+  const strategyCardDiv = document.getElementById('strategyCard');
+  const scenarioTableBody = document.getElementById('scenarioTableBody');
+  const expectedValueNote = document.getElementById('expectedValueNote');
+  const probWarningSpan = document.getElementById('probWarning');
+
+  function updateSliders() {
+    clarityVal.innerText = claritySlider.value;
+    respVal.innerText = respSlider.value;
+    tawakkulVal.innerText = tawakkulSlider.value;
+    transparencyVal.innerText = transparencySlider.value;
+    trackVal.innerText = trackSlider.value;
+  }
+
+  claritySlider.addEventListener('input', updateSliders);
+  respSlider.addEventListener('input', updateSliders);
+  tawakkulSlider.addEventListener('input', updateSliders);
+  transparencySlider.addEventListener('input', updateSliders);
+  trackSlider.addEventListener('input', updateSliders);
+  updateSliders();
+
+  function validateProbabilities() {
+    let opt = parseFloat(optProbInput.value) || 0;
+    let real = parseFloat(realProbInput.value) || 0;
+    let pes = parseFloat(pesProbInput.value) || 0;
+    let total = opt + real + pes;
+    if (Math.abs(total - 100) > 0.5) {
+      probWarningSpan.innerText = `⚠️ Probabilities sum to ${total}% — please adjust to 100% for accurate weighting.`;
+      return false;
+    } else {
+      probWarningSpan.innerText = '';
+      return true;
+    }
+  }
+
+  function computeRiskDiscount() {
+    // average risk factors (1 to 5, lower = higher friction)
+    const clarity = parseFloat(claritySlider.value);
+    const resp = parseFloat(respSlider.value);
+    const tawakkul = parseFloat(tawakkulSlider.value);
+    const transparency = parseFloat(transparencySlider.value);
+    const track = parseFloat(trackSlider.value);
+    const avgRisk = (clarity + resp + tawakkul + transparency + track) / 5;
+    // avgRisk ranges 1..5, lower = more risk => higher discount. We map to retention factor (0.2 to 0.95)
+    // riskier partners reduce net retention: baseline 0.95 for perfect score, down to 0.25 for very poor (1)
+    let retentionFactor = 0.25 + (avgRisk - 1) * (0.7 / 4); // at avgRisk=1 => 0.25, at 5 => 0.95
+    retentionFactor = Math.min(0.95, Math.max(0.2, retentionFactor));
+    return { avgRisk, retentionFactor };
+  }
+
+  function runAnalysis() {
+    if (!validateProbabilities()) {
+      detailedAnalysisDiv.innerHTML = `<p style="color:#ffbc6e;">⚠️ Please adjust probabilities to sum to 100% before proceeding.</p>`;
+      return;
+    }
+    const grossPotential = parseFloat(grossInput.value) || 0;
+    const delayMonths = parseFloat(delayMonthsInput.value) || 0;
+    const monthlyOppPct = (parseFloat(oppCostInput.value) || 0) / 100;
+    const holdingCostDirect = parseFloat(holdingCostInput.value) || 0;
+
+    // risk discount
+    const { avgRisk, retentionFactor } = computeRiskDiscount();
+    const baseNetAfterRisk = grossPotential * retentionFactor; // Base Net Collaboration Value after partner friction
+
+    // scenario definitions: optimistic, realistic, pessimistic (value retention after timeline & costs)
+    const optProb = parseFloat(optProbInput.value) / 100;
+    const realProb = parseFloat(realProbInput.value) / 100;
+    const pesProb = parseFloat(pesProbInput.value) / 100;
+
+    // For each scenario, we define "net value multiplier" based on delays and friction
+    // Optimistic: short delay, full value realization
+    let optDelayFactor = Math.max(0, 1 - (delayMonths * 0.5 * monthlyOppPct)) - (holdingCostDirect * 0.2 / 100);
+    optDelayFactor = Math.max(0.2, Math.min(1.0, optDelayFactor));
+    let optimisticNet = baseNetAfterRisk * optDelayFactor;
+
+    // Realistic: moderate delay + extra friction
+    let realisticDelayFactor = Math.max(0, 1 - (delayMonths * 1.2 * monthlyOppPct)) - (holdingCostDirect * 0.6 / 100);
+    realisticDelayFactor = Math.max(0.1, Math.min(0.95, realisticDelayFactor));
+    let realisticNet = baseNetAfterRisk * realisticDelayFactor * 0.85;  // extra 15% erosion from unresolved issues
+
+    // Pessimistic: major time waste, almost no net return
+    let pessimistDelayFactor = Math.max(0, 1 - (delayMonths * 2.2 * monthlyOppPct)) - (holdingCostDirect / 100);
+    pessimistDelayFactor = Math.max(0, Math.min(0.5, pessimistDelayFactor));
+    let pessimisticNet = baseNetAfterRisk * pessimistDelayFactor * 0.3;
+
+    // Probability-weighted expected value of collaboration
+    let weightedCollaborationValue = (optProb * optimisticNet) + (realProb * realisticNet) + (pesProb * pessimisticNet);
+
+    // Baseline "Work Alone" value: consistent, moderate progress, no partner risk, but also no leverage. Set baseline = 65% of gross potential? 
+    // More robust: Working alone yields steady but lower upside, no friction cost, no delay cost from partners.
+    let baselineWorkAlone = grossPotential * 0.55;   // solo effort: you keep full control, 55% of gross potential realized (slower growth but no wasted energy)
+    // also subtract solo opportunity? We keep as fixed benchmark.
+    
+    // "Conditional Engagement" (Borrow analog) gives moderate value: we can assume if we set milestones and contracts, net could be better than collaboration raw but less than optimal.
+    let conditionalValue = weightedCollaborationValue * 1.1;  // structure improves retention by 10% but still partner friction exists, we cap.
+    conditionalValue = Math.min(conditionalValue, grossPotential * 0.85);
+    
+    // Decision rules: compare weightedCollaborationValue vs baselineWorkAlone and conditional vs baseline.
+    let recommendation = "";
+    let recDetails = "";
+    let strategyType = ""; // wait, borrow, sell
+    
+    // additional factor: if partner risk (avgRisk) is very low (<2.2) or responsiveness <2, strong sell signal
+    const lowTrustFlag = (avgRisk < 2.2) || (parseFloat(respSlider.value) < 2) || (parseFloat(transparencySlider.value) < 2);
+    
+    if (lowTrustFlag && weightedCollaborationValue < baselineWorkAlone * 1.05) {
+      recommendation = "🚶‍♂️ WALK AWAY (SELL)";
+      recDetails = "High friction & low transparency indicate that collaboration will erode value. Your best move is to decline, redirect energy to solo projects, and preserve barakah. The brother's silence and vague posture mirror probate 'sell' scenario — immediate exit avoids compounded losses.";
+      strategyType = "sell";
+    } 
+    else if (weightedCollaborationValue > baselineWorkAlone * 1.25 && avgRisk > 2.8) {
+      recommendation = "🤝 CONDITIONAL ENGAGEMENT (BORROW)";
+      recDetails = "Strong potential but partner friction moderate → use structured contracts, milestone-based funding, and written timelines. This 'borrow' strategy unlocks liquidity of partnership while hedging against delays. Define clear exit clauses and data-sharing requirements upfront.";
+      strategyType = "borrow";
+    }
+    else if (weightedCollaborationValue > baselineWorkAlone * 1.05 && avgRisk > 2.2) {
+      recommendation = "🧭 WORK ALONE (WAIT STRATEGY)";
+      recDetails = "Expected collaboration value is only marginally better than working solo, and partner friction still exists. Adopt a 'wait' stance: focus on independent progress, keep the door open but require partner to share full data and demonstrate active tawakkul before investing further time. Let him initiate with numbers.";
+      strategyType = "wait";
+    }
+    else {
+      recommendation = "🚪 DECLINE / MOVE ON (SELL PREFERRED)";
+      recDetails = "Probability-weighted collaboration value is lower than working alone baseline plus risk factors are unfavorable. Like probate's sell strategy, this clears uncertainty. You can respond gracefully: 'JazakAllah khair, I'm focusing on solo initiatives unless clear projections are shared.'";
+      strategyType = "sell";
+    }
+    
+    recBadgeSpan.innerText = recommendation;
+    detailedAnalysisDiv.innerHTML = `
+      <div style="background:#2a3a33; border-radius:20px; padding:1rem;">
+        <p><strong>📐 Gross Potential Value:</strong> ${grossPotential.toFixed(1)}<br>
+        <strong>🧮 Partner Risk Score (avg clarity, resp, tawakkul, transparency, track):</strong> ${avgRisk.toFixed(2)} / 5 → Retention factor ${(retentionFactor*100).toFixed(0)}%<br>
+        <strong>💰 Base Net Collaboration Value after friction:</strong> ${baseNetAfterRisk.toFixed(1)}<br>
+        <strong>⚡ Probability-Weighted Expected Value (collaboration):</strong> ${weightedCollaborationValue.toFixed(1)}<br>
+        <strong>🛠️ Baseline 'Work Alone' Value:</strong> ${baselineWorkAlone.toFixed(1)}<br>
+        <strong>📊 Decision Gap:</strong> ${(weightedCollaborationValue - baselineWorkAlone).toFixed(1)} points favour ${weightedCollaborationValue >= baselineWorkAlone ? 'collaboration' : 'working alone'}</p>
+        <p><strong>🎯 Final Verdict:</strong> ${recDetails}</p>
+      </div>
+    `;
+    
+    // Strategy card with specific action items
+    let strategyHtml = '';
+    if (strategyType === 'wait') {
+      strategyHtml = `<div class="strategy-box strategy-wait"><h3>⏳ Work Alone (Wait Strategy)</h3><p>✓ Continue developing your own projects (Creed to Commerce framework).<br>✓ Do not chase vague partners. Set condition: full business plan + Bahamas probate timeline data.<br>✓ Opportunity cost of waiting is lower than engaging without transparency. Reassess in 3-6 months if brother provides Base Net Payout numbers.</p><p><strong>Prophetic wisdom:</strong> "Tie your camel and trust Allah" — active tawakkul requires data, not passivity.</p></div>`;
+    } else if (strategyType === 'borrow') {
+      strategyHtml = `<div class="strategy-box strategy-borrow"><h3>🤝 Conditional Engagement (Borrow analog)</h3><p>✔ Sign a Letter of Intent specifying milestones & data deliverables.<br>✔ Demand the "Base Net Payout" and holding cost analysis of the Bahamas estate before any commitment.<br>✔ Limit your time exposure to 3 months — if no clarity, revert to Walk Away. Use contracts to preserve your claim to future upside.</p></div>`;
+    } else {
+      strategyHtml = `<div class="strategy-box strategy-sell"><h3>🚪 Walk Away / Sell the Claim</h3><p>✔ Politely decline active participation: "Brother, I need documented numbers and a timeline. Until then, I’m focusing on solo ventures."<br>✔ No guilt: silence after sharing a detailed analysis is a clear 'friction signal'. Preserve your energy and reputation.<br>✔ Redirect your probate-wealth timing skills toward your own initiatives or partners who share data openly.</p><p><strong>Reminder:</strong> The Prophet ﷺ said: "Leave that which makes you doubt for that which does not make you doubt."</p></div>`;
+    }
+    strategyCardDiv.innerHTML = strategyHtml;
+    
+    // build scenario table
+    const optRetentionPct = (optimisticNet / (grossPotential+0.001)*100).toFixed(1);
+    const realRetentionPct = (realisticNet / (grossPotential+0.001)*100).toFixed(1);
+    const pesRetentionPct = (pessimisticNet / (grossPotential+0.001)*100).toFixed(1);
+    const oppCostTotal = (delayMonths * monthlyOppPct * 100).toFixed(1);
+    scenarioTableBody.innerHTML = `
+      <tr style="border-bottom:1px solid #e2d9cf;"><td style="padding:8px;"><strong>Optimistic</strong></td><td style="text-align:center;">${(optProb*100).toFixed(0)}%</td><td style="text-align:center;">${optRetentionPct}%</td><td style="text-align:center;">${(holdingCostDirect*0.2 + delayMonths*monthlyOppPct*10).toFixed(1)}</td><td style="text-align:center;">${optimisticNet.toFixed(1)}</td><td style="text-align:center;">${(optProb*optimisticNet).toFixed(1)}</td></tr>
+      <tr style="border-bottom:1px solid #e2d9cf;"><td><strong>Realistic</strong></td><td style="text-align:center;">${(realProb*100).toFixed(0)}%</td><td style="text-align:center;">${realRetentionPct}%</td><td style="text-align:center;">${(holdingCostDirect*0.6 + delayMonths*monthlyOppPct*18).toFixed(1)}</td><td style="text-align:center;">${realisticNet.toFixed(1)}</td><td style="text-align:center;">${(realProb*realisticNet).toFixed(1)}</td></tr>
+      <tr><td><strong>Pessimistic</strong></td><td style="text-align:center;">${(pesProb*100).toFixed(0)}%</td><td style="text-align:center;">${pesRetentionPct}%</td><td style="text-align:center;">${(holdingCostDirect + delayMonths*monthlyOppPct*25).toFixed(1)}</td><td style="text-align:center;">${pessimisticNet.toFixed(1)}</td><td style="text-align:center;">${(pesProb*pessimisticNet).toFixed(1)}</td></tr>
+    `;
+    expectedValueNote.innerHTML = `📌 <strong>Probability-Weighted Collaboration Value = ${weightedCollaborationValue.toFixed(1)}</strong>  (vs Work Alone baseline ${baselineWorkAlone.toFixed(1)}). Based on Bahamas probate analogy: when partner withholds data → high "creditor claim" risk → Sell recommended.`;
+  }
+  
+  runBtn.addEventListener('click', runAnalysis);
+  // initial default run to show case (Bahamas brother low scores)
+  setTimeout(() => {
+    claritySlider.value = "2"; responsiveness.value="2"; tawakkulSlider.value="2"; transparencySlider.value="1"; trackSlider.value="2";
+    updateSliders();
+    runAnalysis();
+  }, 100);
+</script>
+</body>
+</html>
